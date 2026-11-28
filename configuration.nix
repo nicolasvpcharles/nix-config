@@ -13,6 +13,10 @@
       ./import/module-ofice.nix
       ./import/module-utils.nix
       ./import/module-apps.nix
+      #import the utils such as the animated wallpaper
+      #./conf/wallpaper.nix
+
+
 
     ];
 
@@ -25,8 +29,17 @@ services.desktopManager.cosmic.enable=true;
 
 
 
-services.flatpak.enable = true;
+  # Docker
+  virtualisation.docker.enable = true;
 
+  # KVM (Intel ou AMD selon ton processeur)
+  boot.kernelModules = [ "kvm-intel" "ip_tables" "iptable_nat" ];
+
+
+
+
+services.flatpak.enable = true;
+programs.nix-ld.enable = true;
 
 
 nix.settings.experimental-features = ["nix-command""flakes"];
@@ -101,7 +114,7 @@ boot.loader = {
   users.users."nico" = {
     isNormalUser = true;
     description = "nico";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "kvm" ];
     packages = with pkgs; [];
   };
 

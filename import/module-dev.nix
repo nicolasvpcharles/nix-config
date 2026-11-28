@@ -2,6 +2,31 @@
 
 
 {
+
+
+#comptabilité avec les programmes externes linux
+programs.nix-ld = {
+enable=true;
+libraries = with pkgs;[
+stdenv.cc.cc
+zlib
+openssl
+icu
+krb5
+libunwind
+curl
+glib
+libgcc
+];
+
+
+
+
+};
+
+
+
+
 environment.systemPackages = with pkgs;[
 #git
 git
@@ -20,10 +45,9 @@ vscodium
 rustc
 cargo
 gcc
+gnumake
+cmake
 python3
-
-
-dotnet-sdk
 php
 yarn
 sqlite
@@ -38,10 +62,19 @@ docker
 virtualbox
 
 
-vscode
+vscode.fhs
+icu
+krb5
+libunwind
+
+#installer les dependances pour que je puisse coder des applis .net
+
+git-lfs
+dotnetCorePackages.sdk_10_0
 
 ];
 
 
 }
+
 

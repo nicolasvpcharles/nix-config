@@ -10,6 +10,7 @@ pipes
 cbonsai
 cmatrix
 lavat
+sl
 #managers
 htop
 btop
@@ -36,7 +37,7 @@ whitesur-icon-theme
 
 #desktop environement personalisation
 nwg-look
-
+mpvpaper
 #fond d ecran
 variety
 waypaper
@@ -54,7 +55,18 @@ cosmic-ext-tweaks
 nmap
 wireshark
 
+    docker-compose
+    freerdp
+bibata-cursors
+zfs
+nh
+nix-index
+ncdu
+tree
+flameshot
 
+pipes-rs
+pkgs.kitty.terminfo
 
 ];
 
