@@ -8,7 +8,7 @@ just change the config file your username and you can now use it
 
 to import my nix-config you first need to 
 ```
-git install https://github.com/nicolasvpcharles/nix-config
+git clone https://github.com/nicolasvpcharles/nix-config
 ```
 then you will need to move everything to **/etc/nixos**
 remember to delete your lod configuration beforehand
